@@ -1,36 +1,135 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Monserratenses x el mundo
 
-## Getting Started
+Sección del sitio web [monserratenses.org.ar](https://monserratenses.org.ar) que showcasea egresados del Colegio Monserrat distribuidos por todo el mundo.
 
-First, run the development server:
+## ✨ Características
 
+- **Introducción institucional elegante**: Tono cálido pero institucional presentando la comunidad global
+- **Mapa mundial interactivo**: Visualización de la presencia global de monserratenses (con Google Maps API)
+- **Galería de perfiles interactivos**: Cards con fotos que se expanden en modales detallados
+- **Tres tipos de contenido**:
+  - ✨ **Presentación**: Quién es, dónde está, qué hace
+  - 😄 **Anécdotas**: Historias divertidas o significativas del paso por el Monse
+  - 💙 **Reflexiones**: Lo que el colegio dejó en sus vidas
+- **Contenido multimedia**: Soporte para texto y videos
+- **Diseño responsive**: Optimizado para todos los dispositivos
+- **Animaciones fluidas**: Transiciones suaves con Framer Motion
+
+## 🛠 Stack Tecnológico
+
+- **Framework**: Next.js 14.2+ con App Router
+- **Lenguaje**: TypeScript
+- **Estilos**: Tailwind CSS
+- **Animaciones**: Framer Motion
+- **Iconos**: Lucide React
+- **Mapas**: Google Maps API (opcional)
+- **Optimización**: Next.js Image component
+
+## 🚀 Inicio Rápido
+
+1. **Instalar dependencias**:
 ```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+npm install
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+2. **Configurar Google Maps (opcional)**:
+```bash
+cp .env.example .env.local
+# Editar .env.local con tu API key de Google Maps
+```
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+3. **Ejecutar en modo desarrollo**:
+```bash
+npm run dev
+```
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+4. **Abrir** [http://localhost:3000](http://localhost:3000)
 
-## Learn More
+## 📝 Configuración de Google Maps
 
-To learn more about Next.js, take a look at the following resources:
+Para habilitar el mapa interactivo:
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+1. Obtener una API key en [Google Cloud Console](https://console.cloud.google.com/)
+2. Habilitar la JavaScript API de Maps
+3. Agregar la key en `.env.local`:
+```
+NEXT_PUBLIC_GOOGLE_MAPS_API_KEY=tu_api_key_aquí
+```
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+Si no configurás la API key, se mostrará una visualización alternativa igualmente atractiva.
 
-## Deploy on Vercel
+## 🎨 Personalización
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+### Agregar nuevos egresados
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+Editar el array `alumniData` en `/src/components/AlumniGallery.tsx`:
+
+```typescript
+const alumniData = [
+  {
+    id: X,
+    name: 'Nombre Completo',
+    graduationYear: '2020',
+    currentLocation: 'Ciudad, País',
+    profession: 'Profesión',
+    photo: '/path/to/photo.jpg',
+    presentation: 'Texto de presentación...',
+    anecdote: 'Anécdota del colegio...',
+    reflection: 'Reflexión sobre el Monse...',
+    contentType: 'text' // o 'video'
+  }
+];
+```
+
+### Modificar ubicaciones del mapa
+
+Editar el array `alumniLocations` en `/src/components/WorldMap.tsx`:
+
+```typescript
+const alumniLocations = [
+  {
+    id: X,
+    name: 'Ciudad',
+    count: 25,
+    country: 'País',
+    continent: 'Continente'
+  }
+];
+```
+
+## 📦 Scripts Disponibles
+
+- `npm run dev`: Modo desarrollo
+- `npm run build`: Build de producción
+- `npm run start`: Servidor de producción
+- `npm run lint`: Linter ESLint
+
+## 🎯 Integración con monserratenses.org.ar
+
+Este proyecto está diseñado para integrarse fácilmente al sitio principal:
+
+1. Los componentes son modulares y reutilizables
+2. Usa el mismo stack tecnológico (Next.js 14 + Tailwind)
+3. Diseño consistente con la identidad del colegio
+4. Compatible con Strapi CMS para contenido dinámico
+
+## 📱 Características Responsive
+
+- **Mobile-first**: Diseñado primero para móviles
+- **Breakpoints**: sm (640px), md (768px), lg (1024px), xl (1280px)
+- **Touch-friendly**: Botones y áreas de interacción optimizados para touch
+- **Performance**: Lazy loading de imágenes y componentes
+
+## 🔄 Roadmap
+
+- [ ] Integración con Strapi CMS
+- [ ] Sistema de filtros por ubicación/año
+- [ ] Búsqueda por nombre o profesión
+- [ ] Formulario de participación
+- [ ] Compartir en redes sociales
+- [ ] Testimonios en video embebidos
+- [ ] Newsletter de historias destacadas
+
+## 📄 Licencia
+
+Este proyecto es parte del sitio web oficial del Colegio Monserrat.
